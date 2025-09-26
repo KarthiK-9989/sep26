@@ -1,0 +1,419 @@
+//
+//
+//
+//
+//import org.apache.commons.lang.StringUtils.replace
+//import org.apache.spark.sql.expressions.Window
+//import org.apache.spark.sql.functions.{abs, add_months, ascii, avg, base64, ceil, coalesce, col, concat, concat_ws, date_add, date_format, date_sub, datediff, dayofmonth, desc, floor, format_string, instr, lag, lead, lit, lower, lpad, max, month, round, row_number, rpad, substring, substring_index, sum, to_date, to_timestamp, translate, unbase64, upper, when, year}
+//import org.apache.spark.sql.{DataFrame, SaveMode, SparkSession, functions}
+//import org.apache.spark.sql.types.{IntegerType, StringType, StructField, StructType}
+//
+//object second {
+//  def main(args:Array[String]):Unit={
+//
+//
+//    val spark=SparkSession.builder()
+//      .appName("spark-program")
+//      .master("local[*]")
+//      .getOrCreate()
+//
+//
+//
+//
+//       val df1=spark.read.format("csv").option("header","true").option("path","C:/Users/Karthik Kondpak/Documents/details.csv").load()
+//
+////      val df2=spark.read.format("csv").option("header","true").option("path","C:/Users/Karthik Kondpak/Documents/info.csv").load()
+////
+//
+//import spark.implicits._
+//
+//
+////    val rdd2=df1.rdd.getNumPartitions
+////
+////
+////    val df3=rdd2.toDF()
+//
+//
+//
+////    val df2=df1.repartition(4)
+////
+////    val df3=df2.coalesce(2)
+////
+////    val rdd3=df3.rdd.getNumPartitions
+////
+////     print(rdd3)
+//
+//
+//     df1.createOrReplaceTempView("karthik")
+//
+//    df1.write
+//      .format("csv")
+//      .mode(SaveMode.Overwrite)
+//      .bucketBy(4,"id")
+//      .option("maxrecordsperfile",4)
+//      .option("path","C:/Users/Karthik Kondpak/Documents/feb24")
+//      .saveAsTable("karthik")
+//
+//
+//
+////    val df2=spark.read.format("parquet").option("header","true")
+////      .option("path","C:/Users/Karthik Kondpak/Documents/feb24/part-00000-d8a99ac5-0692-4eec-9f61-0de418f0a1d4-c000.snappy.parquet")
+////      .load()
+////
+////
+////
+////    df2.show()
+//
+//
+//
+//
+////
+////
+////    val joinedcondition=df1("id")===df2("id")
+////
+////    val jointype="fullouter"
+////
+////    val joineddf=df1.join(df2,joinedcondition,jointype).drop(df2("id"))
+////
+////    joineddf.show(100)
+//
+//
+////    joineddf.explain()
+//
+//
+//
+//
+//// import spark.implicits._
+////
+////    val df = Seq(("Hello", "World")).toDF("col1", "col2")
+////    df.select(concat(col("col1"), lit(" "), col("col2")).as("greeting")).show()
+////
+////
+////    df.select(concat_ws(" ", col("col1"), col("col2")).as("greeting")).show()
+////
+////    df.select(functions.length(col("col1")).as("length")).show()
+////
+////    df.select(upper(col("col1")).as("upper"), lower(col("col1")).as("lower")).show()
+////
+////
+////    df.select(substring(col("col1"), 2, 3).as("substr")).show()
+////
+////
+////    val df1 = Seq(("abc.def.ghi")).toDF("col1")
+////    df1.select(substring_index(col("col1"), ".", 1).as("sub_index")).show()
+////
+////
+////    val df2= Seq(("Hello World")).toDF("col1")
+////    df2.select(functions.split(col("col1"), " ").as("split_col")).show(false)
+////
+////    val df3= Seq(("Hello World")).toDF("col1")
+////    df3.select(instr(col("col1"), "World").as("pos")).show()
+////
+////
+//////    val df4 = Seq(("123-456-7890")).toDF("col1")
+//////    df4.select(translate(col("col1"), "1234567890", "ABCDEFGHIJ").as("translated")).show()
+////
+////
+////    df.select(lpad(col("col1"), 15, "*").as("lpad"), rpad(col("col1"), 15, "*").as("rpad")).show()
+////
+////    df.select(functions.reverse(col("col1")).as("reversed")).show()
+////
+////
+////    val df7 = Seq(("John", 30)).toDF("name", "age")
+////    df7.select(format_string("Name: %s, Age: %d", col("name"), col("age")).as("formatted")).show()
+//
+//
+////    df.select(ascii(col("col1")).as("ascii"), base64(col("col1")).as("base64")).show(100)
+////
+////    val encodedDf = df.select(base64(col("col1")).as("base64"))
+////    encodedDf.select(unbase64(col("base64")).cast("string").as("decoded")).show()
+////
+////
+////
+////    val df8 = Seq((10, 3)).toDF("a", "b")
+////    df8.select(
+////      (col("a") + col("b")).as("add"),
+////      (col("a") - col("b")).as("subtract"),
+////      (col("a") * col("b")).as("multiply"),
+////      (col("a") / col("b")).as("divide"),
+////      (col("a") % col("b")).as("modulus")
+////    ).show()
+//
+////
+////    val df9 = Seq((-10)).toDF("a")
+////    df9.select(abs(col("a")).as("abs")).show()
+//
+//
+////    val df9 = Seq((2.3)).toDF("a")
+////    df9.select(ceil(col("a")).as("ceil")).show()
+////
+////    df9.select(floor(col("a")).as("floor")).show()
+////
+////
+////    val df10 = Seq((2.345)).toDF("a")
+////    df10.select(round(col("a"), 2).as("round")).show()
+//
+//
+//    //    val input=args(0)
+//////    val output=args(1)
+////
+////
+////
+////    val df=spark.read
+////      .format("csv")
+////      .option("header","true")
+////      .option("path",input)
+////      .load()
+////
+////
+////  df.show()
+//
+//        import spark.implicits._
+////
+////    val df = List(("2023-10-07", "15:30:00")).toDF("date_str", "time_str")
+////
+////    df.printSchema()
+////
+////    val formattedDf = df.withColumn("date", to_date($"date_str"))
+////      .withColumn("time", to_timestamp($"time_str"))
+////
+//// formattedDf.printSchema()
+//
+//
+//
+////    val df = List(("2023-10-07", "2023-10-10")).toDF("date1", "date2")
+////
+////    val dateDiffDf = df.withColumn("days_diff", add_months(col("date1"),4 ))
+////
+////    dateDiffDf.show()
+////
+////    dateDiffDf.explain(true)
+//
+//
+//
+//
+////    val df = Seq(("2023-10-07", null), (null, "2023-10-08")).toDF("date1", "date2")
+////    val filledDf = df.withColumn("date1", coalesce($"date1", lit("2023-01-01")))
+////      .withColumn("date2", when($"date2".isNull, lit("2023-12-31")).otherwise($"date2"))
+////
+////    filledDf.show()
+//
+//
+////    val df = Seq(("2023-10-07 15:30:00")).toDF("timestamp")
+////    val extractedDf = df.withColumn("year", year($"timestamp"))
+////      .withColumn("month", month($"timestamp"))
+////      .withColumn("day", dayofmonth($"timestamp"))
+////
+////
+////
+////
+////    extractedDf.show()
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//    //
+////
+////    val ratingData = Seq(
+////      ("User1", "Movie1", 4.5),
+////      ("User1", "Movie2", 3.5),
+////      ("User1", "Movie3", 2.5),
+////      ("User1", "Movie4", 4.0),
+////      ("User1", "Movie5", 3.0),
+////      ("User1", "Movie6", 4.5),
+////      ("User2", "Movie1", 3.0),
+////      ("User2", "Movie2", 4.0),
+////      ("User2", "Movie3", 4.5),
+////      ("User2", "Movie4", 3.5),
+////      ("User2", "Movie5", 4.0),
+////      ("User2", "Movie6", 3.5)
+////    ).toDF("User", "Movie", "Rating")
+////    ratingData.show()
+////
+//
+//
+//
+////
+////    def calculateDifference(ratingdatainput:DataFrame):DataFrame= {
+////      val windowSpec = Window.orderBy(col("Movie").desc)
+////      ratingdatainput.withColumn("AverageRating", col("Rating") - lag(col("Rating"), 1).over(windowSpec).as("diff"))
+////
+////    }
+////
+////    val result=calculateDifference(ratingData)
+////
+////    result.show()
+//
+//
+//
+//    //    val windowspec=Window.partitionBy(col("Product"))
+////
+////
+////    val df=salesData.withColumn("rank",max(col("Revenue")).over(windowspec))
+////
+//////    val df=salesData.withColumn("rank",row_number().over(windowspec)).filter(col("rank")===3).drop(col("rank"))
+////    df.show()
+//
+//
+//
+//
+//
+//
+////    val employees = List(
+////      (1, "AJAY", 28),
+////      (2, "VIJAY", 35),
+////      (3, "MANOJ", 22)
+////    )
+////
+////
+////    val df=spark.createDataFrame(employees)
+////
+////   val df2=df.toDF("id","name","age")
+////
+////
+////
+////    df2.withColumn("status",
+////      when(  col("age")>55,"eleigible")
+////        .otherwise("not eligible")
+////    ).show()
+//
+//
+//
+////    employees.withColumnRenamed("name","fullname")
+////    .withColumnRenamed("id","student_id")
+////    .withColumnRenamed("age","persons_age").show()
+//
+//
+////    employees.toDF("student_id","name","student_age").show()
+//
+////    employees.select(
+////      col("id"),
+////      col("name")
+////      ,col("age"),
+////      when(col("age")>=18,"true")
+////        .otherwise("false").as("is_adult")).show()
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+////    val ddlschema="id Int,name String,salary Int,city String"
+////
+////
+////    val pgschema=StructType(List(
+////
+////      StructField("id",IntegerType),
+////      StructField("name",StringType),
+////      StructField("Salary",IntegerType),
+////      StructField("city",StringType)
+////
+////    ))
+////
+////
+//
+////
+////
+////
+////    df.select(col("id"),col("name")).show()
+////
+////    df.select(
+////      col("id")
+////      ,col("name")
+////      ,col("salary")
+////      ,col("city"),
+////      when( col("salary")>1500,"rich")
+////        .otherwise("poor").as("status")
+////    ).show()
+//
+//
+//
+//
+//
+////    val grades = List(
+////      (1, 85),
+////      (2, 42),
+////      (3, 73)
+////    ).toDF("student_id", "score")
+////
+////
+////    grades.select(
+////      col("student_id"),
+////      col("score"),
+////    when(col("score")>=50,"pass")
+////      .otherwise("fail").as("status")
+////
+////    ).show()
+////
+////
+////    val transactions = List(
+////      (1, 1000),
+////      (2, 200),
+////      (3, 5000)
+////    ).toDF("transaction_id", "amount")
+////
+////
+////    transactions.select(
+////      col("transaction_id"),
+////      col("amount"),
+////      when(col("amount")>=1000,"high")
+////        . when(col("amount")>500 && col("amount")<1000,"medium")
+////        .otherwise("low")
+////
+////
+////
+////    ).show()
+//
+//
+//
+//    //Question: How would you add a new column is_adult which is true if the age is greater than or equal to 18, and false otherwise?
+//
+//
+//
+//
+//
+//
+//
+//
+//
+////    df.write
+////      .format("csv")
+////      .option("header",true)
+////      .mode(SaveMode.Ignore)
+////      .option("path","C:/Users/Karthik Kondpak/Documents/feb13")
+////      .save()
+//
+//
+//
+//
+//
+//
+//
+//
+//
+////    df.createOrReplaceTempView("karthik")
+////
+////    val bhargav=spark.sql(" select  id ,name from karthik where id='3' ")
+////
+////
+////    bhargav.show()
+//
+//
+// scala.io.StdIn.readLine()
+//
+//  }
+//
+//
+//
+//
+//}
